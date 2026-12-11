@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every odd prime $p$ and every positive even integer $n$",
+      "id": "odd-prime-and-even-degree",
+      "lean_fragment": "∀ (p n : ℕ), p.Prime → Odd p → 0 < n → Even n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $K=\\mathbb{F}_{p^n}$ for the finite field of cardinality $p^n$.",
+      "id": "finite-base-field",
+      "lean_fragment": "    ∀ (K : Type) [Field K] [Fintype K] [CharP K p],\n      Fintype.card K = p ^ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A primitive element of a finite field is a generator of its multiplicative group. In particular, a primitive element of $K$ has multiplicative order $p^n-1$.",
+      "id": "primitive-constant",
+      "lean_fragment": "      ∃ lam : K,\n        orderOf lam = Fintype.card K - 1 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\sum_{i=0}^{n-1}(-1)^i\\lambda^{p^i}\\ne 0",
+      "id": "nonzero-alternating-sum",
+      "lean_fragment": "Finset.sum (Finset.range n) (fun i => (-1 : K) ^ i * lam ^ (p ^ i)) ≠ 0 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A monic polynomial of degree $m$ over $K$ is primitive if it is the minimal polynomial over $K$ of a primitive element of $\\mathbb{F}_{p^{nm}}$, viewed as a degree-$m$ extension of $K$. Here the polynomial has degree $p$.",
+      "id": "primitive-polynomial-definition",
+      "lean_fragment": "        ∃ (L : Type) (_ : Field L) (_ : Fintype L) (_ : Algebra K L), ∃ α : L,\n          Module.finrank K L = p ∧\n          minpoly K α = Polynomial.X ^ p + Polynomial.X + Polynomial.C lam ∧\n          orderOf α = Fintype.card L - 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "such that $X^p+X+\\lambda$ is a primitive polynomial over $\\mathbb{F}_{p^n}$.",
+      "id": "primitive-trinomial",
+      "lean_fragment": "          minpoly K α = Polynomial.X ^ p + Polynomial.X + Polynomial.C lam ∧\n          orderOf α = Fintype.card L - 1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-509d38b9c50ffe1e2a2eb6045530075023031ccd",
+  "reading": {
+    "en": {
+      "contribution": "The Lean statement expresses the choice of one primitive constant term in every permitted base field and identifies the trinomial as the minimal polynomial of a multiplicative generator of the required finite extension.",
+      "credit": "Avnish K. Sharma posed this conjecture and reported computations for selected parameters in the second version of his preprint on primitive polynomials over finite fields.",
+      "motivation": "Sharma proved that for odd prime characteristic and even base extension degree, a nonzero alternating sum of Frobenius powers gives irreducibility. The conjecture asks for a primitive constant term that also gives a primitive trinomial.",
+      "statement": "For every odd prime $p$ and every positive even integer $n$, there exists a primitive element $\\lambda\\in\\mathbb{F}_{p^n}$ satisfying\n$$\n\\sum_{i=0}^{n-1}(-1)^i\\lambda^{p^i}\\ne 0\n$$\nsuch that $X^p+X+\\lambda$ is a primitive polynomial over $\\mathbb{F}_{p^n}$.",
+      "title": "Sharma’s conjecture on the existence of primitive trinomials"
+    },
+    "zh": {
+      "contribution": "Lean 陈述对每个允许的有限基域选取一个本原常数项，同时保留交错和非零条件，并要求相应三项式为指定次数扩域中乘法群生成元在基域上的最小多项式。",
+      "credit": "阿夫尼什·夏尔马在有限域上本原多项式的预印本第二版中提出这一猜想，并报告了所选素数和扩张次数的计算结果。",
+      "motivation": "夏尔马证明了奇素数特征和偶数次基域扩张下，交错弗罗贝尼乌斯和非零可推出相应三项式不可约。猜想进一步要求选取一个本原常数项，使三项式本身也本原。",
+      "statement": "对每个奇素数 $p$ 和每个正偶数 $n$，都存在一个本原元 $\\lambda\\in\\mathbb{F}_{p^n}$，满足\n$$\n\\sum_{i=0}^{n-1}(-1)^i\\lambda^{p^i}\\ne 0\n$$\n并且 $X^p+X+\\lambda$ 是 $\\mathbb{F}_{p^n}$ 上的本原多项式。",
+      "title": "Sharma 关于本原三项式存在性的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-190713-0A6D-SharmaPrimitiveTrinomialExistenceConjecture",
+  "review_scope": {
+    "boundary_cases": "The first eligible prime is three and the first eligible base extension degree is two. In degree two the alternating sum is the coefficient minus its prime power, which is nonzero for primitive coefficients.",
+    "correspondence": {
+      "conclusion": "The same chosen coefficient makes the prime degree trinomial a primitive polynomial over the base field. Lean expresses this by a minimal polynomial equality and maximal multiplicative order in a finite extension of that degree.",
+      "correspondence": "The universal prime and degree binders precede the field and witness binders. Cardinality fixes the base field up to isomorphism. The explicit range and powers match the alternating sum, and the extension degree and order conditions match the definition on page two.",
+      "definitions": "A primitive field element generates its multiplicative group. A primitive monic polynomial is the minimal polynomial of such a generator in a finite extension of degree equal to the polynomial degree.",
+      "hypotheses": "The characteristic parameter is an odd prime and the base extension degree is positive and even. The field has the specified prime power cardinality and the chosen coefficient has a nonzero alternating Frobenius sum.",
+      "reviewer": "site-review-gMpioEm0CS4FRgfklLlufFEGpCOSFerbSRaErFCerDc",
+      "scope": "The target is Sharma’s independently stated existence conjecture on page fifteen, oriented positively. The separately stated conjecture on page sixteen instead quantifies universally over primitive coefficients in base degree two.",
+      "source_statement": "The first conjecture in the odd characteristic subsection on page fifteen asks for one suitable primitive coefficient for each odd prime and each positive even base extension degree."
+    },
+    "dependencies": "The paper’s opening definitions determine primitivity. The target uses Mathlib’s finite field, algebra, order, finite sum and minimal polynomial definitions.",
+    "domains": "The outer parameters are natural numbers. The coefficient lies in a finite field of the odd prime characteristic, and the primitive root lies in a finite extension whose degree is that prime.",
+    "nonvacuity": "Finite fields of each eligible prime power order exist. The base multiplicative group has generators, and the witness must also meet the alternating sum and extension generator conditions.",
+    "preparer": "site-publication-509d38b9c50ffe1e2a2eb6045530075023031ccd",
+    "reviewer": "site-review-gMpioEm0CS4FRgfklLlufFEGpCOSFerbSRaErFCerDc",
+    "source_sha256": "8f7423dc651da6edb00d849d26cc98a50bb8181069a0f98f97e738340ad83734",
+    "target_digest": "a8140822d6ed4d7f7e237993c05ad75b90a2432d1cda9d7cd691ff9b6fa22fe2"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Avnish K. Sharma"
+    ],
+    "locator": "Section Four, subsection Two, Conjecture Four dot One, on page Fifteen.",
+    "path": "README.md",
+    "prior_credit": "Avnish K. Sharma proposed this existence conjecture and reported computations for selected primes and extension degrees.",
+    "revision": "509d38b9c50ffe1e2a2eb6045530075023031ccd",
+    "sha256": "8f7423dc651da6edb00d849d26cc98a50bb8181069a0f98f97e738340ad83734"
+  },
+  "source_digest": "8f7423dc651da6edb00d849d26cc98a50bb8181069a0f98f97e738340ad83734",
+  "sources": {
+    "README.md": {
+      "sha256": "8f7423dc651da6edb00d849d26cc98a50bb8181069a0f98f97e738340ad83734"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (p n : ℕ), p.Prime → Odd p → 0 < n → Even n →\n    ∀ (K : Type) [Field K] [Fintype K] [CharP K p],\n      Fintype.card K = p ^ n →\n      ∃ lam : K,\n        orderOf lam = Fintype.card K - 1 ∧\n        Finset.sum (Finset.range n) (fun i => (-1 : K) ^ i * lam ^ (p ^ i)) ≠ 0 ∧\n        ∃ (L : Type) (_ : Field L) (_ : Fintype L) (_ : Algebra K L), ∃ α : L,\n          Module.finrank K L = p ∧\n          minpoly K α = Polynomial.X ^ p + Polynomial.X + Polynomial.C lam ∧\n          orderOf α = Fintype.card L - 1\n",
+    "state": "preparing",
+    "target_digest": "a8140822d6ed4d7f7e237993c05ad75b90a2432d1cda9d7cd691ff9b6fa22fe2"
+  },
+  "target_id": "proposition"
+}

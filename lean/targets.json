@@ -24,6 +24,30 @@
           "value": "该猜想询问，在每个奇素数域的每个正偶数次扩域中，能否选取满足交错弗罗贝尼乌斯和非零条件的本原常数项，使相应三项式的根生成所需扩域的乘法群。"
         }
       },
+      "review": {
+        "boundary_cases": "The first eligible prime is three and the first eligible base extension degree is two. In degree two the alternating sum is the coefficient minus its prime power, which is nonzero for primitive coefficients.",
+        "correspondence": {
+          "conclusion": "The same chosen coefficient makes the prime degree trinomial a primitive polynomial over the base field. Lean expresses this by a minimal polynomial equality and maximal multiplicative order in a finite extension of that degree.",
+          "correspondence": "The universal prime and degree binders precede the field and witness binders. Cardinality fixes the base field up to isomorphism. The explicit range and powers match the alternating sum, and the extension degree and order conditions match the definition on page two.",
+          "definitions": "A primitive field element generates its multiplicative group. A primitive monic polynomial is the minimal polynomial of such a generator in a finite extension of degree equal to the polynomial degree.",
+          "hypotheses": "The characteristic parameter is an odd prime and the base extension degree is positive and even. The field has the specified prime power cardinality and the chosen coefficient has a nonzero alternating Frobenius sum.",
+          "reviewer": "site-review-gMpioEm0CS4FRgfklLlufFEGpCOSFerbSRaErFCerDc",
+          "scope": "The target is Sharma’s independently stated existence conjecture on page fifteen, oriented positively. The separately stated conjecture on page sixteen instead quantifies universally over primitive coefficients in base degree two.",
+          "source_statement": "The first conjecture in the odd characteristic subsection on page fifteen asks for one suitable primitive coefficient for each odd prime and each positive even base extension degree."
+        },
+        "dependencies": "The paper’s opening definitions determine primitivity. The target uses Mathlib’s finite field, algebra, order, finite sum and minimal polynomial definitions.",
+        "domains": "The outer parameters are natural numbers. The coefficient lies in a finite field of the odd prime characteristic, and the primitive root lies in a finite extension whose degree is that prime.",
+        "evidence": {
+          "audit_sha256": "aa3ef999e8380a10fdaddbd3b52cd3796a5c569dfd256c982b47d9af9ab82bfa",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8563aca7ffb314b384e8daea9ad76c74c1c2c26247e619a0d814503dabdeaac8"
+        },
+        "nonvacuity": "Finite fields of each eligible prime power order exist. The base multiplicative group has generators, and the witness must also meet the alternating sum and extension generator conditions.",
+        "preparer": "site-publication-509d38b9c50ffe1e2a2eb6045530075023031ccd",
+        "reviewer": "site-review-gMpioEm0CS4FRgfklLlufFEGpCOSFerbSRaErFCerDc",
+        "source_sha256": "8f7423dc651da6edb00d849d26cc98a50bb8181069a0f98f97e738340ad83734",
+        "target_digest": "a8140822d6ed4d7f7e237993c05ad75b90a2432d1cda9d7cd691ff9b6fa22fe2"
+      },
       "source": {
         "authors": [
           "Avnish K. Sharma"
@@ -34,7 +58,7 @@
         "revision": "509d38b9c50ffe1e2a2eb6045530075023031ccd",
         "sha256": "8f7423dc651da6edb00d849d26cc98a50bb8181069a0f98f97e738340ad83734"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "a8140822d6ed4d7f7e237993c05ad75b90a2432d1cda9d7cd691ff9b6fa22fe2"
     }
   }

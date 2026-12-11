@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The characteristic two case and the zero degree case are excluded. The first admissible characteristic and degree are three and two.",
+      "clause": "odd-prime-and-even-degree",
+      "conclusion": "For every permitted pair the conclusion requests a primitive coefficient and the associated primitive polynomial.",
+      "definitions": "The Lean predicates express primality, oddness, strict positivity and evenness over the natural numbers.",
+      "dependencies": "The arithmetic conditions use natural number predicates from Mathlib and the assumptions of Sharma’s statement.",
+      "hypotheses": "The premise requires primality and oddness of the characteristic parameter and both positivity and parity of the base extension degree.",
+      "nonvacuity": "The pair consisting of characteristic three and base degree two meets all four arithmetic hypotheses and has a finite field of order nine.",
+      "quantifiers": "The two natural numbers are universally quantified before any field or witness is introduced.",
+      "scope_and_credit": "The range of parameters comes from Sharma’s first conjecture in the subsection on odd characteristic on page fifteen.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In base degree two the field has the square of the prime as its cardinality. The target also admits all larger even base degrees.",
+      "clause": "finite-base-field",
+      "conclusion": "The choice of the constant term and the subsequent polynomial and extension are relative to the selected base field.",
+      "definitions": "Field, Fintype and CharP specify a finite field of the declared characteristic. Its cardinality identifies its finite field isomorphism class.",
+      "dependencies": "Finite field existence and uniqueness up to isomorphism justify using the field interface and cardinality instead of a particular presentation.",
+      "hypotheses": "The cardinality is the characteristic raised to the base extension degree, and the characteristic is the same odd prime as in the polynomial exponent.",
+      "nonvacuity": "A finite field exists for every prime power in the domain. The universal quantifier over field presentations therefore has an instance for every legal pair.",
+      "quantifiers": "For each admissible pair the target quantifies over fields of the specified characteristic and cardinality before choosing the coefficient.",
+      "scope_and_credit": "Sharma denotes the base field by its order on page fifteen and defines the finite field notation in the opening paragraph on page two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The smallest base field has nine elements. Its order condition excludes zero and the multiplicative identity.",
+      "clause": "primitive-constant",
+      "conclusion": "The chosen coefficient must simultaneously have maximal multiplicative order, pass the alternating sum condition and yield the required polynomial.",
+      "definitions": "The order of the coefficient is required to equal the base field cardinality minus one, the multiplicative generator condition.",
+      "dependencies": "The natural multiplicative order and finite cardinality in Lean express the source definition from the opening paragraph on page two.",
+      "hypotheses": "The coefficient belongs to the selected finite field, and that field has cardinality equal to the indicated prime power.",
+      "nonvacuity": "Cyclicity of the multiplicative group supplies primitive elements in the base field. The additional conditions constrain which one may be chosen.",
+      "quantifiers": "The coefficient is existentially quantified inside the quantifiers over the prime, the degree and the base field.",
+      "scope_and_credit": "Sharma requires one primitive coefficient in the first conjecture and separately poses the universal coefficient assertion for base degree two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In base degree two the sum is the coefficient minus its prime power. For a primitive coefficient this difference is nonzero by the source’s subsequent paragraph.",
+      "clause": "nonzero-alternating-sum",
+      "conclusion": "The sum must differ from zero, and the same coefficient must also satisfy the minimal polynomial and order conditions.",
+      "definitions": "The finite sum ranges from zero up to the base degree minus one. Its summand is negative one to the index times the coefficient to the prime raised to the index.",
+      "dependencies": "The finite range, field powers and inequality translate the displayed sum in Sharma’s first conjecture and Equation One on page fourteen.",
+      "hypotheses": "The alternating signs and powers are computed in the base field. The index range is determined by the positive even base degree.",
+      "nonvacuity": "A coefficient from the prime subfield gives a zero sum in even degree. Thus the nonzero predicate imposes a substantive condition on eligible coefficients.",
+      "quantifiers": "The nonzero sum is a condition on the same existentially chosen constant term and is tested for every admissible base parameter pair.",
+      "scope_and_credit": "The nonzero condition comes from Sharma’s statement on page fifteen. His preceding proposition establishes irreducibility under this condition and even degree.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Even at the smallest prime, the extension degree is three. A root in the base field would have a minimal polynomial of degree one.",
+      "clause": "primitive-polynomial-definition",
+      "conclusion": "The same extension element both generates the multiplicative group and has the stated polynomial as its minimal polynomial over the base.",
+      "definitions": "The extension has degree equal to the characteristic prime. Its chosen element has the stated minimal polynomial and multiplicative order equal to the extension cardinality minus one.",
+      "dependencies": "Lean uses the field and algebra interfaces, extension finrank, minpoly and orderOf to implement Sharma’s definition.",
+      "hypotheses": "The algebra structure extends the same finite base field. Since the degree is the prime, the extension cardinality is the base cardinality raised to that prime.",
+      "nonvacuity": "Finite extensions of the required degree exist, and a primitive root having this specific minimal polynomial is the additional assertion to establish.",
+      "quantifiers": "For the chosen coefficient the target existentially quantifies over a finite extension field and a single element of that extension.",
+      "scope_and_credit": "The minimal polynomial characterization is from the opening paragraph on page two and is the notion used by the conjecture on page fifteen.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For the smallest odd prime the polynomial is cubic with leading and linear coefficients equal to one and constant coefficient equal to the chosen element.",
+      "clause": "primitive-trinomial",
+      "conclusion": "The polynomial itself equals the minimal polynomial of the multiplicative generator, giving the positive existence assertion in the paper.",
+      "definitions": "The displayed polynomial is monic of prime degree. Its leading term, linear term and constant coefficient are encoded by X to the prime, X and the constant polynomial.",
+      "dependencies": "The polynomial operations, minpoly equality and orderOf express the source polynomial and its defining primitivity condition.",
+      "hypotheses": "The characteristic is an odd prime, so the degrees of the two nonconstant terms differ. The constant coefficient is the base field element already chosen.",
+      "nonvacuity": "Irreducibility gives the stated minimal polynomial for a root. The multiplicative order clause still imposes a condition on that root.",
+      "quantifiers": "The polynomial is formed for the one chosen coefficient for each legal base field and uses the same existentially quantified extension element in both conditions.",
+      "scope_and_credit": "Sharma’s page fifteen states the existence claim. The fixed Trureturing declaration refutes the separately posed universal coefficient claim on page sixteen.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8563aca7ffb314b384e8daea9ad76c74c1c2c26247e619a0d814503dabdeaac8",
+  "repository": "lean4human/L4H-20261211-190713-0A6D-SharmaPrimitiveTrinomialExistenceConjecture",
+  "reviewer_operation": "site-review-gMpioEm0CS4FRgfklLlufFEGpCOSFerbSRaErFCerDc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The six clauses cover all outer quantifiers, arithmetic premises, the finite base field, the primitive coefficient, the nonzero alternating sum and the primitive polynomial conclusion from Sharma’s first conjecture in the odd characteristic subsection on page fifteen. They also cover both definitions of primitivity from page two, including the extension degree and the minimal polynomial equality for the same generator. The assertion retains the positive existence direction of the paper.",
+  "source_digest": "8f7423dc651da6edb00d849d26cc98a50bb8181069a0f98f97e738340ad83734",
+  "target_id": "proposition"
+}
