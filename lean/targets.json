@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-190713-0A6D-SharmaPrimitiveTrinomialExistenceConjecture",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every odd prime $p$ and every positive even integer $n$, there exists a primitive element $\\lambda\\in\\mathbb{F}_{p^n}$ satisfying\n$$\n\\sum_{i=0}^{n-1}(-1)^i\\lambda^{p^i}\\ne 0\n$$\nsuch that $X^p+X+\\lambda$ is a primitive polynomial over $\\mathbb{F}_{p^n}$.",
+          "title": "Sharma’s conjecture on the existence of primitive trinomials",
+          "value": "The conjecture asks whether every extension of positive even degree of an odd prime field admits a primitive constant term with nonzero alternating Frobenius sum for which the associated trinomial is the minimal polynomial of a multiplicative generator in the required further extension."
+        },
+        "zh": {
+          "statement": "对每个奇素数 $p$ 和每个正偶数 $n$，都存在一个本原元 $\\lambda\\in\\mathbb{F}_{p^n}$，满足\n$$\n\\sum_{i=0}^{n-1}(-1)^i\\lambda^{p^i}\\ne 0\n$$\n并且 $X^p+X+\\lambda$ 是 $\\mathbb{F}_{p^n}$ 上的本原多项式。",
+          "title": "Sharma 关于本原三项式存在性的猜想",
+          "value": "该猜想询问，在每个奇素数域的每个正偶数次扩域中，能否选取满足交错弗罗贝尼乌斯和非零条件的本原常数项，使相应三项式的根生成所需扩域的乘法群。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Avnish K. Sharma"
+        ],
+        "locator": "Section Four, subsection Two, Conjecture Four dot One, on page Fifteen.",
+        "path": "README.md",
+        "prior_credit": "Avnish K. Sharma proposed this existence conjecture and reported computations for selected primes and extension degrees.",
+        "revision": "509d38b9c50ffe1e2a2eb6045530075023031ccd",
+        "sha256": "8f7423dc651da6edb00d849d26cc98a50bb8181069a0f98f97e738340ad83734"
+      },
+      "state": "preparing",
+      "target_digest": "a8140822d6ed4d7f7e237993c05ad75b90a2432d1cda9d7cd691ff9b6fa22fe2"
+    }
+  }
 }
